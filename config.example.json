@@ -1,0 +1,14 @@
+{
+  "server_name": "vision-mcp",
+  "server_version": "0.0.1",
+  "image_upload_dir": "uploads",
+  "max_image_bytes": 20971520,
+  "vision": {
+    "api_url": "https://api.example.com/v1/chat/completions",
+    "api_key": "sk-your-api-key-here",
+    "model_id": "gpt-4o",
+    "api_format": "openai",
+    "timeout_seconds": 120,
+    "default_prompt": "请描述这张图片的内容"
+  }
+}

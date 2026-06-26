@@ -9,13 +9,13 @@ use rmcp::ServiceExt;
 use tokio::io::{stdin, stdout};
 
 use crate::config::AppConfig;
-use crate::server::VisionMcpServer;
+use crate::server::SamVersionMcpServer;
 use crate::vision::VisionClient;
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "vision-mcp",
-    about = "A local MCP server for image recognition via custom vision model URLs"
+    name = "sam-version-mcp",
+    about = "A local MCP server for image recognition via custom vision API URLs"
 )]
 struct Cli {
     #[arg(short, long, help = "Path to config file")]
@@ -56,11 +56,11 @@ async fn main() -> Result<()> {
         api_url = %config.vision.api_url,
         model_id = %config.vision.model_id,
         api_format = ?config.vision.api_format,
-        "Starting vision-mcp server"
+        "Starting sam-version-mcp server"
     );
 
     let vision_client = VisionClient::new(config.vision)?;
-    let server = VisionMcpServer::new(vision_client);
+    let server = SamVersionMcpServer::new(vision_client);
 
     let transport = (stdin(), stdout());
     let service = server.serve(transport).await?;

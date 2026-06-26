@@ -20,7 +20,7 @@ pub struct AppConfig {
 }
 
 fn default_server_name() -> String {
-    "vision-mcp".to_string()
+    "sam-version-mcp".to_string()
 }
 
 fn default_server_version() -> String {
@@ -96,5 +96,5 @@ impl AppConfig {
 
 fn default_config_path() -> Result<PathBuf> {
     let base = dirs::config_dir().unwrap_or_else(|| PathBuf::from("."));
-    Ok(base.join("vision-mcp").join("config.json"))
+    Ok(base.join("sam-version-mcp").join("config.json"))
 }

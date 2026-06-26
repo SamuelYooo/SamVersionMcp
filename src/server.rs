@@ -35,13 +35,13 @@ pub struct RecognizeBase64Params {
 }
 
 #[derive(Clone)]
-pub struct VisionMcpServer {
+pub struct SamVersionMcpServer {
     vision: Arc<VisionClient>,
     tool_router: rmcp::handler::server::tool::ToolRouter<Self>,
 }
 
 #[tool_router]
-impl VisionMcpServer {
+impl SamVersionMcpServer {
     pub fn new(vision: VisionClient) -> Self {
         Self {
             vision: Arc::new(vision),
@@ -128,13 +128,13 @@ impl VisionMcpServer {
 }
 
 #[tool_handler]
-impl ServerHandler for VisionMcpServer {
+impl ServerHandler for SamVersionMcpServer {
     fn get_info(&self) -> ServerInfo {
         ServerInfo {
             capabilities: ServerCapabilities::builder().enable_tools().build(),
             server_info: Implementation {
-                name: "vision-mcp".to_string(),
-                title: Some("Vision MCP".to_string()),
+                name: "sam-version-mcp".to_string(),
+                title: Some("Sam Version MCP".to_string()),
                 version: "0.0.1".to_string(),
                 description: Some(
                     "A local MCP server for image recognition via custom vision API URLs."
@@ -144,7 +144,7 @@ impl ServerHandler for VisionMcpServer {
                 website_url: None,
             },
             instructions: Some(
-                "Vision MCP Server provides image recognition tools powered by a configurable vision model.\n\
+                "Sam Version MCP Server provides image recognition tools powered by a configurable vision model.\n\
                  Tools:\n\
                  - vision_recognize: Recognize an image from a local file path\n\
                  - vision_recognize_base64: Recognize an image from base64-encoded data\n\

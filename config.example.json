@@ -1,5 +1,5 @@
-{
-  "server_name": "vision-mcp",
+﻿{
+  "server_name": "sam-version-mcp",
   "server_version": "0.0.1",
   "image_upload_dir": "uploads",
   "max_image_bytes": 20971520,
@@ -12,3 +12,4 @@
     "default_prompt": "请描述这张图片的内容"
   }
 }
+

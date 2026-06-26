@@ -1,4 +1,4 @@
-# Rust 视觉模型 MCP 服务器 — 实施计划
+﻿# Rust 视觉模型 MCP 服务器 — 实施计划
 
 ## 一、架构概览
 
@@ -29,7 +29,7 @@
 ## 三、项目结构
 
 ```
-vision-mcp/
+sam-version-mcp/
 ├── Cargo.toml
 ├── config.example.json          # 示例配置
 ├── src/
@@ -116,7 +116,7 @@ POST {api_url}
 ```json
 {
   "server": {
-    "name": "vision-mcp",
+    "name": "sam-version-mcp",
     "version": "0.0.1"
   },
   "transport": {
@@ -202,7 +202,7 @@ POST {api_url}
 {
   "mcpServers": {
     "vision": {
-      "command": "vision-mcp",
+      "command": "sam-version-mcp",
       "args": ["--config", "config.json"],
       "env": {
         "VISION_API_KEY": "sk-xxx"
@@ -218,10 +218,11 @@ POST {api_url}
 {
   "mcpServers": {
     "vision": {
-      "command": "vision-mcp",
+      "command": "sam-version-mcp",
       "args": ["--config", "config.json"]
     }
   }
 }
 ```
+
 

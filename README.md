@@ -1,6 +1,6 @@
-# Vision MCP
+﻿# Sam Version MCP
 
-Vision MCP 是一个基于 Rust 编写的本地 MCP Server。它面向 GLM-5.2、DeepSeek V4 Pro 等不具备多模态图片识别能力的模型，通过 MCP Tool 调用外部视觉模型 API，把图片识别结果以文本形式返回给调用模型。
+Sam Version MCP 是一个基于 Rust 编写的本地 MCP Server。它面向 GLM-5.2、DeepSeek V4 Pro 等不具备多模态图片识别能力的模型，通过 MCP Tool 调用外部视觉模型 API，把图片识别结果以文本形式返回给调用模型。
 
 当前版本：`0.0.1`
 
@@ -20,7 +20,7 @@ MCP Client / LLM
       │
       │ 调用 vision_recognize / vision_recognize_base64
       ▼
-Vision MCP
+Sam Version MCP
       │
       │ 读取图片、校验格式、转 Base64
       ▼
@@ -40,7 +40,7 @@ MCP Client / LLM
 ├── README.md
 ├── USAGE.md
 ├── config.example.json
-├── vision-mcp-plan.md
+├── sam-version-mcp-plan.md
 └── src
     ├── config.rs
     ├── image.rs
@@ -61,7 +61,7 @@ Copy-Item config.example.json config.json
 
 ```json
 {
-  "server_name": "vision-mcp",
+  "server_name": "sam-version-mcp",
   "server_version": "0.0.1",
   "image_upload_dir": "uploads",
   "max_image_bytes": 20971520,
@@ -85,19 +85,19 @@ cargo build --release
 构建产物：
 
 ```text
-target/release/vision-mcp.exe
+target/release/sam-version-mcp.exe
 ```
 
 ### 3. 启动
 
 ```powershell
-.\target\release\vision-mcp.exe --config config.json
+.\target\release\sam-version-mcp.exe --config config.json
 ```
 
 也可以用命令行参数覆盖配置：
 
 ```powershell
-.\target\release\vision-mcp.exe --config config.json --api-url "https://api.example.com/v1/chat/completions" --model-id "gpt-4o" --api-key "sk-your-api-key-here"
+.\target\release\sam-version-mcp.exe --config config.json --api-url "https://api.example.com/v1/chat/completions" --model-id "gpt-4o" --api-key "sk-your-api-key-here"
 ```
 
 ## 配置说明
@@ -138,7 +138,7 @@ $env:VISION_API_FORMAT="openai"
 {
   "mcpServers": {
     "vision": {
-      "command": "E:/mywork/samVersionMCP/target/release/vision-mcp.exe",
+      "command": "E:/mywork/samVersionMCP/target/release/sam-version-mcp.exe",
       "args": ["--config", "E:/mywork/samVersionMCP/config.json"],
       "env": {
         "VISION_API_URL": "https://api.example.com/v1/chat/completions",
@@ -283,3 +283,5 @@ cargo build --release
 ## 更多文档
 
 更详细的使用说明见 [USAGE.md](USAGE.md)。
+
+

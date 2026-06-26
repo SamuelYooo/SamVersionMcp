@@ -1,6 +1,6 @@
-# Vision MCP 使用文档
+﻿# Sam Version MCP 使用文档
 
-Vision MCP 是一个本地 MCP Server，用于让不支持多模态的模型通过工具调用间接识别图片。GLM-5.2、DeepSeek V4 Pro 等模型可以通过 MCP 调用本服务，本服务再把图片转成视觉模型 API 可识别的请求格式，并返回图片理解结果。
+Sam Version MCP 是一个本地 MCP Server，用于让不支持多模态的模型通过工具调用间接识别图片。GLM-5.2、DeepSeek V4 Pro 等模型可以通过 MCP 调用本服务，本服务再把图片转成视觉模型 API 可识别的请求格式，并返回图片理解结果。
 
 ## 功能概览
 
@@ -22,7 +22,7 @@ Copy-Item config.example.json config.json
 
 ```json
 {
-  "server_name": "vision-mcp",
+  "server_name": "sam-version-mcp",
   "server_version": "0.0.1",
   "image_upload_dir": "uploads",
   "max_image_bytes": 20971520,
@@ -92,7 +92,7 @@ cargo build --release
 编译后直接运行：
 
 ```powershell
-.\target\release\vision-mcp.exe --config config.json
+.\target\release\sam-version-mcp.exe --config config.json
 ```
 
 ## MCP 客户端配置
@@ -103,7 +103,7 @@ cargo build --release
 {
   "mcpServers": {
     "vision": {
-      "command": "E:/mywork/samVersionMCP/target/release/vision-mcp.exe",
+      "command": "E:/mywork/samVersionMCP/target/release/sam-version-mcp.exe",
       "args": ["--config", "E:/mywork/samVersionMCP/config.json"],
       "env": {
         "VISION_API_URL": "https://api.example.com/v1/chat/completions",
@@ -239,3 +239,4 @@ cargo build --release
 ### 4. 图片大小限制是多少？
 
 当前默认最大 20MB。超过限制会返回参数错误。
+
